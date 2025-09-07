@@ -1,0 +1,84 @@
+:root{
+  --primary:#4f46e5;
+  --secondary:#6366f1;
+  --success:#22c55e;
+  --danger:#ef4444;
+  --white:#fff;
+  --text:#111827;
+  --muted:#6b7280;
+  --card:#f9fafb;
+  --shadow:0 8px 24px rgba(0,0,0,.12);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:var(--text);
+  padding:24px;
+}
+
+.container{
+  width:520px; max-width:95%;
+  background:var(--white);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  padding:24px;
+  animation:fadeIn .5s ease;
+}
+
+h1{color:var(--primary); text-align:center; margin-bottom:14px;}
+
+.quiz-card, .result-card{margin-top:10px;}
+
+.meta{
+  display:flex; justify-content:space-between; align-items:center;
+  color:var(--muted); font-size:.95rem;
+}
+
+.question{
+  margin:16px 0 14px;
+  font-weight:700; font-size:1.15rem;
+}
+
+.options{
+  display:flex; flex-direction:column; gap:12px; margin-bottom:16px;
+}
+
+.option-btn{
+  width:100%; text-align:left;
+  padding:12px 14px; border:1px solid #e5e7eb; border-radius:12px;
+  background:var(--card); cursor:pointer; font-weight:500;
+  transition:transform .15s, box-shadow .15s, background .2s;
+}
+.option-btn:hover{ transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.08); background:#eef2ff; }
+.option-btn:disabled{ opacity:.9; cursor:not-allowed; }
+
+.option-btn.correct{ background:var(--success); color:#fff; border-color:transparent; }
+.option-btn.wrong{ background:var(--danger); color:#fff; border-color:transparent; }
+
+.bottom{ display:flex; justify-content:flex-end; }
+.next-btn, .primary-btn{
+  padding:10px 16px; border:none; border-radius:12px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:#fff; font-weight:700; cursor:pointer; transition:opacity .2s, transform .1s;
+}
+.next-btn[disabled]{ opacity:.5; cursor:not-allowed; }
+.next-btn:hover:not([disabled]), .primary-btn:hover{ opacity:.9; transform:translateY(-1px); }
+
+.result-card h2{ text-align:center; margin-bottom:8px; color:var(--primary); }
+.result-card p{ text-align:center; margin:6px 0; }
+
+.breakdown{
+  margin:10px auto 16px; padding:12px; background:#f3f4f6; border-radius:12px;
+  width:max(60%,260px);
+}
+
+.hidden{ display:none; }
+
+@keyframes fadeIn{ from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:translateY(0)} }
